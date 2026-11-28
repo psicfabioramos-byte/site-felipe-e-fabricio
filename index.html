@@ -29,6 +29,10 @@
             scroll-behavior: smooth;
         }
 
+        html {
+            scroll-padding-top: 110px;
+        }
+
         body {
             background-color: #0d0d0d; /* Preto Profundo */
             color: #ffffff;
@@ -87,7 +91,7 @@
         nav ul {
             display: flex;
             list-style: none;
-            gap: 25px;
+            gap: 20px;
         }
 
         nav a {
@@ -207,6 +211,34 @@
             background: linear-gradient(90deg, transparent, #ffffff, transparent);
         }
 
+        /* --- DVD (PLAYER DO YOUTUBE) --- */
+        .player-dvd {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            max-width: 960px;
+            margin: 0 auto;
+            background: #000;
+            border: 1px solid #444444;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        .player-dvd iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .nota-dvd {
+            text-align: center;
+            color: #8c8c8c;
+            font-size: 0.9rem;
+            margin-top: 14px;
+        }
+
         /* --- RELEASE --- */
         .conteudo-release {
             background-color: #151515; 
@@ -227,34 +259,96 @@
             font-weight: 300;
         }
 
-        /* --- EVENTOS --- */
-        .container-eventos {
+        .conteudo-release p:last-child {
+            margin-bottom: 0;
+        }
+
+        .numeros {
             display: flex;
-            gap: 25px;
+            gap: 15px;
             justify-content: center;
             flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .numero {
+            flex: 1;
+            min-width: 140px;
+            background: #111111;
+            border: 1px solid #3a3a3a;
+            border-radius: 4px;
+            padding: 20px 10px;
+        }
+
+        .numero strong {
+            display: block;
+            font-size: 2.2rem;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .numero span {
+            color: #8c8c8c;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* --- EVENTOS --- */
+        .container-eventos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
         }
 
         .botao-evento {
-            background: linear-gradient(135deg, #151515 0%, #222222 100%);
+            position: relative;
+            overflow: hidden;
+            background: #151515;
             border: 1px solid #3a3a3a; 
             border-radius: 4px;
             padding: 45px 30px;
+            min-height: 420px;
             text-align: center;
-            flex: 1;
-            min-width: 280px;
-            max-width: 350px;
             cursor: pointer;
             transition: all 0.3s ease;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Vídeo de fundo de cada tipo de evento */
+        .fundo-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .botao-evento::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.82) 100%);
+            z-index: 1;
+            transition: opacity 0.3s;
+        }
+
+        .botao-evento > .icone,
+        .botao-evento > h3,
+        .botao-evento > p,
+        .botao-evento > .btn-acao {
+            position: relative;
+            z-index: 2;
         }
 
         .botao-evento .icone {
             font-size: 2.8rem;
-            color: #a6a6a6; 
+            color: #e6e6e6; 
             margin-bottom: 20px;
         }
 
@@ -264,17 +358,19 @@
             letter-spacing: 1px;
             text-transform: uppercase;
             color: #ffffff;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.8);
         }
 
         .botao-evento p {
-            color: #8c8c8c;
+            color: #dcdcdc;
             font-size: 0.95rem;
             margin-bottom: 25px;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.8);
         }
 
         .botao-evento .btn-acao {
-            border: 2px solid #555555;
-            color: #b0b0b0;
+            border: 2px solid #b0b0b0;
+            color: #ffffff;
             padding: 8px 25px;
             border-radius: 4px;
             font-weight: bold;
@@ -284,15 +380,79 @@
         }
 
         .botao-evento:hover {
-            background-color: #1c1c1c;
             border-color: #ffffff; 
             transform: translateY(-5px);
+        }
+
+        .botao-evento:hover::after {
+            opacity: 0.8;
         }
 
         .botao-evento:hover .btn-acao { 
             background: linear-gradient(135deg, #ffffff, #b0b0b0);
             color: #0d0d0d; 
             border-color: #ffffff; 
+        }
+
+        /* --- DISCOGRAFIA --- */
+        .grupo-disco {
+            color: #a6a6a6;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 35px 0 15px 0;
+        }
+
+        .grupo-disco:first-of-type {
+            margin-top: 0;
+        }
+
+        .lista-disco {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .item-disco {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: linear-gradient(135deg, #151515 0%, #222222 100%);
+            border: 1px solid #3a3a3a;
+            border-radius: 4px;
+            padding: 12px;
+            transition: all 0.3s;
+        }
+
+        .item-disco img {
+            width: 112px;
+            height: 84px;
+            object-fit: cover;
+            border-radius: 3px;
+            flex: none;
+        }
+
+        .item-disco h3 {
+            font-size: 1.05rem;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .item-disco .ver {
+            color: #a6a6a6;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .item-disco .ver i {
+            color: #ff0000;
+            margin-right: 6px;
+        }
+
+        .item-disco:hover {
+            border-color: #ffffff;
+            transform: translateY(-3px);
         }
 
         /* --- CONTAINER DE OUTRAS REDES (FACEBOOK, YOUTUBE, SPOTIFY) --- */
@@ -411,17 +571,26 @@
         }
 
         /* --- RESPONSIVO --- */
+        @media (max-width: 1100px) {
+            nav ul { gap: 14px; }
+            nav a { font-size: 0.8rem; letter-spacing: 1px; }
+        }
+
         @media (max-width: 768px) {
+            html { scroll-padding-top: 170px; }
             header { flex-direction: column; gap: 12px; text-align: center; padding: 15px; }
             .logo-container img { height: 70px; }
             .logo-central-ff-container { position: relative; left: 0; transform: none; margin: 5px 0; }
             .logo-central-ff-container img { height: 45px; }
-            nav ul { gap: 15px; }
+            nav ul { gap: 8px 15px; flex-wrap: wrap; justify-content: center; }
             nav a { font-size: 0.8rem; }
-            .hero { padding-top: 180px; background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(13, 13, 13, 0.95)), url('foto-fundo.jpeg') no-repeat center 25%/cover; } 
+            .hero { padding-top: 200px; background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(13, 13, 13, 0.95)), url('foto-fundo.jpeg') no-repeat center 25%/cover; } 
             .logo-central { max-height: 160px; margin-bottom: 15px; } 
             .hero p { font-size: 1.1rem; }
             .item-contato { font-size: 1rem; }
+            .titulo-secao h2 { font-size: 1.7rem; }
+            .conteudo-release { padding: 30px 20px; }
+            .botao-evento { min-height: 360px; }
         }
     </style>
 </head>
@@ -439,8 +608,10 @@
         <nav>
             <ul>
                 <li><a href="#home">Início</a></li>
+                <li><a href="#dvd">DVD</a></li>
                 <li><a href="#release">Release</a></li>
                 <li><a href="#eventos">Eventos</a></li>
+                <li><a href="#discografia">Discografia</a></li>
                 <li><a href="#multimidia">Instagram</a></li>
                 <li><a href="#contato">Contato</a></li>
             </ul>
@@ -458,13 +629,35 @@
 
     <div class="divisor-prata"></div>
 
+    <section id="dvd">
+        <div class="titulo-secao">
+            <h2>Assista ao DVD Felipe &amp; Fabrício</h2>
+            <p>DVD Retrôzin, gravado ao vivo</p>
+        </div>
+        <div class="player-dvd">
+            <iframe src="https://www.youtube.com/embed/aVJwkNVW7c8?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1" title="DVD Felipe e Fabrício Retrôzin" loading="lazy" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <p class="nota-dvd">O vídeo começa sem som. Toque no ícone de volume para ativar.</p>
+    </section>
+
+    <div class="divisor-prata"></div>
+
     <section id="release">
         <div class="titulo-secao">
             <h2>Release</h2>
-            <p>A marca da boa música em events corporativos e sociais</p>
+            <p>A marca da boa música em eventos corporativos e sociais</p>
         </div>
         <div class="conteudo-release">
-            <p>Com um repertório altamente selecionado, qualidade técnica impecável e presença marcante, a dupla sertaneja Felipe & Fabricio de Curitiba, atua focada em entregar sofisticação e entertainment de alto nível em casamentos, formaturas, festas de 15 anos e eventos corporativos.</p>
+            <p>A dupla <strong>Felipe &amp; Fabrício</strong> é formada por irmãos, naturais do Rio Grande do Sul, que hoje residem em São José dos Pinhais (PR).</p>
+
+            <div class="numeros">
+                <div class="numero"><strong>18+</strong><span>anos de história</span></div>
+                <div class="numero"><strong>130+</strong><span>casamentos</span></div>
+                <div class="numero"><strong>4</strong><span>CDs gravados</span></div>
+            </div>
+
+            <p>Com mais de 18 anos de estrada, a dupla já animou mais de 130 casamentos, gravou 4 CDs e tem vídeos com milhares de acessos na internet e nas redes sociais.</p>
+            <p>Com repertório eclético e banda completa, atua em casamentos, formaturas, festas de 15 anos, eventos corporativos, eventos de prefeituras e festas em geral, em Curitiba e região.</p>
         </div>
     </section>
 
@@ -477,22 +670,81 @@
         </div>
         <div class="container-eventos">
             <a href="https://wa.me/5541999444017?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Casamento." target="_blank" class="botao-evento">
+                <video class="fundo-video" autoplay muted loop playsinline preload="metadata" poster="midia/fundo-casamentos.jpg" aria-hidden="true"><source src="midia/fundo-casamentos.mp4" type="video/mp4"></video>
                 <div class="icone"><i class="fas fa-ring"></i></div>
                 <h3>Casamentos</h3>
                 <p>Trilha sonora requintada, cronograma cumprido à risca e pista de dance movimentada.</p>
                 <span class="btn-acao">Orçamento</span>
             </a>
             <a href="https://wa.me/5541999444017?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Formatura." target="_blank" class="botao-evento">
+                <video class="fundo-video" autoplay muted loop playsinline preload="metadata" poster="midia/fundo-formaturas.jpg" aria-hidden="true"><source src="midia/fundo-formaturas.mp4" type="video/mp4"></video>
                 <div class="icone"><i class="fas fa-graduation-cap"></i></div>
                 <h3>15 Anos & Formaturas</h3>
                 <p>Máxima energia no palco, repertório com os hits do momento e animação garantida.</p>
                 <span class="btn-acao">Orçamento</span>
             </a>
             <a href="https://wa.me/5541999444017?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Evento%20Corporativo." target="_blank" class="botao-evento">
+                <video class="fundo-video" autoplay muted loop playsinline preload="metadata" poster="midia/fundo-corporativos.jpg" aria-hidden="true"><source src="midia/fundo-corporativos.mp4" type="video/mp4"></video>
                 <div class="icone"><i class="fas fa-briefcase"></i></div>
                 <h3>Corporativos</h3>
                 <p>Pontualidade britânica, postura corporativa e som sob medida.</p>
                 <span class="btn-acao">Orçamento</span>
+            </a>
+            <a href="https://wa.me/5541999444017?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20evento%20de%20Prefeitura." target="_blank" class="botao-evento">
+                <video class="fundo-video" autoplay muted loop playsinline preload="metadata" poster="midia/fundo-prefeituras.jpg" aria-hidden="true"><source src="midia/fundo-prefeituras.mp4" type="video/mp4"></video>
+                <div class="icone"><i class="fas fa-landmark"></i></div>
+                <h3>Prefeituras</h3>
+                <p>Shows para festas e eventos de prefeituras, com estrutura técnica completa e muita animação.</p>
+                <span class="btn-acao">Orçamento</span>
+            </a>
+        </div>
+    </section>
+
+    <div class="divisor-prata"></div>
+
+    <section id="discografia">
+        <div class="titulo-secao">
+            <h2>Discografia</h2>
+            <p>Ouça e assista no YouTube</p>
+        </div>
+
+        <h3 class="grupo-disco">DVD</h3>
+        <div class="lista-disco">
+            <a href="https://www.youtube.com/watch?v=aVJwkNVW7c8" target="_blank" class="item-disco">
+                <img src="midia/disco/dvd.jpg" alt="DVD Retrôzin" loading="lazy">
+                <div><h3>DVD Retrôzin</h3><span class="ver"><i class="fab fa-youtube"></i>Assistir</span></div>
+            </a>
+        </div>
+
+        <h3 class="grupo-disco">CDs</h3>
+        <div class="lista-disco">
+            <a href="https://www.youtube.com/playlist?list=PLJI1HmRml0rhqT3uJPFkB0fwHmdiZBk82" target="_blank" class="item-disco">
+                <img src="midia/disco/cd1.jpg" alt="Primeiro CD" loading="lazy">
+                <div><h3>Primeiro CD</h3><span class="ver"><i class="fab fa-youtube"></i>Ouvir</span></div>
+            </a>
+            <a href="https://www.youtube.com/playlist?list=PLJI1HmRml0rgV5FRGfMlX_eXeSnkc_2EW" target="_blank" class="item-disco">
+                <img src="midia/disco/cd2.jpg" alt="Segundo CD" loading="lazy">
+                <div><h3>Segundo CD</h3><span class="ver"><i class="fab fa-youtube"></i>Ouvir</span></div>
+            </a>
+            <a href="https://www.youtube.com/playlist?list=PLJI1HmRml0rh9EXCM2wZ2TqXHMqP9TN6X" target="_blank" class="item-disco">
+                <img src="midia/disco/cd3.jpg" alt="Terceiro CD (EP)" loading="lazy">
+                <div><h3>Terceiro CD (EP)</h3><span class="ver"><i class="fab fa-youtube"></i>Ouvir</span></div>
+            </a>
+        </div>
+
+        <h3 class="grupo-disco">Singles</h3>
+        <div class="lista-disco">
+            <a href="https://www.youtube.com/watch?v=TSS2qb9PffI" target="_blank" class="item-disco">
+                <img src="midia/disco/num.jpg" alt="Número Desconhecido" loading="lazy">
+                <div><h3>Número Desconhecido</h3><span class="ver"><i class="fab fa-youtube"></i>Assistir</span></div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=2uyYrkSEHHU" target="_blank" class="item-disco">
+                <img src="midia/disco/fui.jpg" alt="Fui Deu" loading="lazy">
+                <div><h3>Fui Deu</h3><span class="ver"><i class="fab fa-youtube"></i>Assistir</span></div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=Uh5dM6P4KfE" target="_blank" class="item-disco">
+                <img src="midia/disco/nono.jpg" alt="Nono Andar" loading="lazy">
+                <div><h3>Nono Andar</h3><span class="ver"><i class="fab fa-youtube"></i>Assistir</span></div>
             </a>
         </div>
     </section>
