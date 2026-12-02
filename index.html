@@ -6,13 +6,13 @@
     <meta name="google-site-verification" content="WKfucXDt7YTAnny9zW7CG08b-KsHoSOsDYhV2X4btAI" />
     
     <!-- TÍTULO ATUALIZADO PARA O GOOGLE -->
-    <title>Felipe e Fabrício dupla sertaneja para casamentos e eventos em curitiba</title>
+    <title>Felipe e Fabricio dupla sertaneja para casamentos e eventos em curitiba</title>
     
-    <meta name="description" content="Felipe & Fabrício: A dupla sertaneja ideal para o seu evento em Curitiba e região. Shows para casamentos, festas de 15 anos, eventos corporativos e formaturas. Solicite um orçamento!">
+    <meta name="description" content="Felipe & Fabricio: A dupla sertaneja ideal para o seu evento em Curitiba e região. Shows para casamentos, festas de 15 anos, eventos corporativos e formaturas. Solicite um orçamento!">
     <meta name="keywords" content="Felipe e Fabricio, dupla sertaneja, sertanejo em curitiba, banda de casamento, dupla sertaneja para casamento, casamentos, noiva, noivo, vestido de noiva, buque de noiva, buquê de noiva, cerimonial, cerimonialista curitiba, 15 anos, festa de empresa, evento corporativo, festa junina, festa de fim de ano, confraternização de empresa, formatura, música para casamento, show sertanejo curitiba, cantor de sertanejo, contratando show, música ao vivo, entertainment para eventos, festa de aniversário, dupla sertaneja parana, balada sertaneja, corporativos curitiba, casamento curitiba, show para festa">
 
     <!-- Pré-visualização ao compartilhar o link (WhatsApp, Facebook, etc.) -->
-    <meta property="og:title" content="Felipe e Fabrício dupla sertaneja para casamentos e eventos em curitiba">
+    <meta property="og:title" content="Felipe e Fabricio dupla sertaneja para casamentos e eventos em curitiba">
     <meta property="og:description" content="Leve o melhor do sertanejo para o seu casamento, festa de 15 anos ou evento empresarial. Entre em contato e faça seu orçamento!">
     <meta property="og:image" content="https://www.felipeefabricio.com.br/midia/og-imagem.jpg">
     <meta property="og:image:width" content="1200">
@@ -467,7 +467,7 @@
             border-color: #ffffff; 
         }
 
-        /* --- GALERIA (VÍDEOS E FOTOS) --- */
+        /* --- GALERIA (IMAGENS ESTÁTICAS POR CATEGORIA E FOTOS) --- */
         .abas-video {
             display: flex;
             gap: 10px;
@@ -501,19 +501,27 @@
 
         .grupo-video {
             display: none;
-            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 14px;
         }
 
         .grupo-video.ativo { display: grid; }
 
-        .grupo-video video {
+        .grupo-video img {
             width: 100%;
-            aspect-ratio: 9 / 16;
+            aspect-ratio: 3 / 4;
             object-fit: cover;
-            background: #000;
+            background: #151515;
             border: 1px solid #3a3a3a;
             border-radius: 4px;
+            display: block;
+            cursor: zoom-in;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .grupo-video img:hover {
+            border-color: #ffffff;
+            transform: translateY(-2px);
         }
 
         .subtitulo-galeria {
@@ -856,7 +864,7 @@
 
     <header>
         <div class="logos-topo">
-            <a href="#home"><img src="logo.png" alt="Felipe e Fabrício" class="logo-principal"></a>
+            <a href="#home"><img src="logo.png" alt="Felipe e Fabricio" class="logo-principal"></a>
             <img src="logo-ff.jpeg" alt="FF" class="logo-ff" onerror="this.src='logo-ff.jpg'">
         </div>
 
@@ -879,7 +887,7 @@
 
     <div id="home" class="hero">
         <div class="conteudo-hero-topo">
-            <img src="logo.png" alt="Felipe & Fabrício" class="logo-central">
+            <img src="logo.png" alt="Felipe & Fabricio" class="logo-central">
             <p>A trilha sonora perfeita para o seu grande evento</p>
         </div>
         
@@ -890,11 +898,11 @@
 
     <section id="dvd">
         <div class="titulo-secao">
-            <h2>Assista ao DVD Felipe &amp; Fabrício</h2>
+            <h2>Assista ao DVD Felipe &amp; Fabricio</h2>
             <p>DVD Retrôzin, gravado ao vivo</p>
         </div>
         <div class="player-dvd">
-            <iframe src="https://www.youtube.com/embed/aVJwkNVW7c8?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1" title="DVD Felipe e Fabrício Retrôzin" loading="lazy" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/aVJwkNVW7c8?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1" title="DVD Felipe e Fabricio Retrôzin" loading="lazy" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         <p class="nota-dvd">O vídeo começa sem som. Toque no ícone de volume para ativar.</p>
     </section>
@@ -907,7 +915,7 @@
             <p>A marca da boa música em eventos corporativos e sociais</p>
         </div>
         <div class="conteudo-release">
-            <p>A dupla <strong>Felipe &amp; Fabrício</strong> é formada por irmãos, naturais do Rio Grande do Sul, que hoje residem em São José dos Pinhais (PR).</p>
+            <p>A dupla <strong>Felipe &amp; Fabricio</strong> é formada por irmãos, naturais do Rio Grande do Sul, que hoje residem em São José dos Pinhais (PR).</p>
 
             <div class="numeros">
                 <div class="numero"><strong>18+</strong><span>anos de história</span></div>
@@ -1000,7 +1008,7 @@
     <section id="galeria">
         <div class="titulo-secao">
             <h2>Galeria</h2>
-            <p>Vídeos e fotos de shows da dupla</p>
+            <p>Imagens e fotos de shows da dupla</p>
         </div>
 
         <div class="abas-video" id="abasVideo">
@@ -1011,40 +1019,32 @@
         </div>
 
         <div class="grupo-video ativo" id="g-casamentos">
-            <video controls playsinline preload="none" poster="midia/galeria/casamento-03.jpg" src="casamento-03.mp4"></video>
-            <video controls playsinline preload="none" poster="midia/galeria/casamento-08.jpg" src="casamento-08.mp4"></video>
-            <video controls playsinline preload="none" poster="midia/galeria/casamento-09.jpg" src="casamento-09.mp4"></video>
-            <video controls playsinline preload="none" poster="midia/galeria/casamento-12.jpg" src="casamento-12.mp4"></video>
-            <video controls playsinline preload="none" poster="midia/galeria/casamento-14.jpg" src="casamento-14.mp4"></video>
-            <video controls playsinline preload="none" poster="midia/galeria/casamento-15.jpg" src="casamento-15.mp4"></video>
+            <img src="midia/galeria/IMG_4956.PNG" alt="Show em casamento - Felipe e Fabricio" loading="lazy">
+            <img src="midia/galeria/IMG_4957.PNG" alt="Show em casamento - Felipe e Fabricio" loading="lazy">
+            <img src="midia/galeria/IMG_4958.PNG" alt="Show em casamento - Felipe e Fabricio" loading="lazy">
+            <img src="midia/galeria/IMG_4959.PNG" alt="Show em casamento - Felipe e Fabricio" loading="lazy">
         </div>
         <div class="grupo-video" id="g-prefeituras">
-            <video controls playsinline preload="none" poster="midia/galeria/prefeitura-01.jpg" src="prefeitura-01.mp4"></video>
-            <video controls playsinline preload="none" poster="midia/galeria/prefeitura-02.jpg" src="prefeitura-02.mp4"></video>
-            <video controls playsinline preload="none" poster="midia/galeria/prefeitura-03.jpg" src="prefeitura-03.mp4"></video>
+            <img src="midia/galeria/IMG_4960.PNG" alt="Show em evento de prefeitura - Felipe e Fabricio" loading="lazy">
+            <img src="midia/galeria/IMG_4961.PNG" alt="Show em evento de prefeitura - Felipe e Fabricio" loading="lazy">
         </div>
         <div class="grupo-video" id="g-corporativos">
-            <video controls playsinline preload="none" poster="midia/galeria/corporativo-01.jpg" src="corporativo-01.mp4"></video>
-            <video controls playsinline preload="none" poster="midia/galeria/corporativo-02.jpg" src="corporativo-02.mp4"></video>
+            <img src="midia/galeria/IMG_4962.PNG" alt="Show em evento corporativo - Felipe e Fabricio" loading="lazy">
+            <img src="midia/galeria/IMG_4963.PNG" alt="Show em evento corporativo - Felipe e Fabricio" loading="lazy">
         </div>
         <div class="grupo-video" id="g-formaturas">
-            <video controls playsinline preload="none" poster="midia/galeria/formatura-01.jpg" src="formatura-01.mp4"></video>
-            <video controls playsinline preload="none" poster="midia/galeria/formatura-04.jpg" src="formatura-04.mp4"></video>
-            <video controls playsinline preload="none" poster="midia/galeria/formatura-05.jpg" src="formatura-05.mp4"></video>
-            <video controls playsinline preload="none" poster="midia/galeria/formatura-07.jpg" src="formatura-07.mp4"></video>
+            <img src="midia/galeria/IMG_4964.PNG" alt="Show em formatura - Felipe e Fabricio" loading="lazy">
+            <img src="midia/galeria/IMG_4965.PNG" alt="Show em formatura - Felipe e Fabricio" loading="lazy">
         </div>
 
         <h3 class="subtitulo-galeria">Fotos</h3>
         <div class="galeria-fotos">
-            <img src="midia/galeria/foto-01.jpg" alt="Felipe e Fabrício" loading="lazy">
-            <img src="midia/galeria/foto-02.jpg" alt="Felipe e Fabrício em show" loading="lazy">
-            <img src="midia/galeria/foto-03.jpg" alt="Banda em show" loading="lazy">
-            <img src="midia/galeria/foto-04.jpg" alt="Banda em show" loading="lazy">
-            <img src="midia/galeria/foto-05.jpg" alt="Banda em show" loading="lazy">
-            <img src="midia/galeria/foto-06.jpg" alt="Banda em show" loading="lazy">
-            <img src="midia/galeria/foto-07.jpg" alt="Felipe e Fabrício em show" loading="lazy">
-            <img src="midia/galeria/foto-08.jpg" alt="Felipe e Fabrício em show" loading="lazy">
-            <img src="midia/galeria/foto-09.jpg" alt="Banda em show" loading="lazy">
+            <img src="midia/galeria/IMG_4966.PNG" alt="Felipe e Fabricio em apresentação" loading="lazy">
+            <img src="midia/galeria/IMG_4967.PNG" alt="Felipe e Fabricio ao vivo" loading="lazy">
+            <img src="midia/galeria/IMG_4969.JPG.jpeg" alt="Banda em show" loading="lazy">
+            <img src="midia/galeria/IMG_4970.JPG.jpeg" alt="Banda em show" loading="lazy">
+            <img src="midia/galeria/IMG_4973.JPG.jpeg" alt="Banda em show" loading="lazy">
+            <img src="midia/galeria/IMG_4974.JPG.jpeg" alt="Banda em show" loading="lazy">
         </div>
     </section>
 
@@ -1229,7 +1229,7 @@
 
     <footer id="contato">
         <div class="info-contato">
-            <p>Leve o show de <strong>Felipe & Fabrício</strong> para o seu evento</p>
+            <p>Leve o show de <strong>Felipe & Fabricio</strong> para o seu evento</p>
 
             <div class="contatos-diretos">
                 <a href="tel:+5541999444017" class="item-contato">
@@ -1240,7 +1240,7 @@
                 </a>
             </div>
         </div>
-        <p style="margin-top:50px; font-size:0.8rem; color:#333;">© 2026 Felipe e Fabrício. Todos os direitos reservados.</p>
+        <p style="margin-top:50px; font-size:0.8rem; color:#333;">© 2026 Felipe e Fabricio. Todos os direitos reservados.</p>
     </footer>
 
     <a href="https://wa.me/5541999444017?text=Olá!" target="_blank" class="whats-fixo">
@@ -1263,24 +1263,23 @@
             });
         });
 
-        /* Abas da galeria de vídeos */
+        /* Abas da galeria de imagens */
         var abas = document.querySelectorAll('#abasVideo .aba');
         abas.forEach(function (aba) {
             aba.addEventListener('click', function () {
                 abas.forEach(function (x) { x.classList.remove('ativa'); });
                 document.querySelectorAll('.grupo-video').forEach(function (g) {
                     g.classList.remove('ativo');
-                    g.querySelectorAll('video').forEach(function (v) { v.pause(); });
                 });
                 aba.classList.add('ativa');
                 document.getElementById(aba.getAttribute('data-alvo')).classList.add('ativo');
             });
         });
 
-        /* Fotos em tela cheia */
+        /* Imagens em tela cheia (abas e seção fotos) */
         var lb = document.getElementById('lightbox');
         var lbImg = document.getElementById('lightboxImg');
-        document.querySelectorAll('.galeria-fotos img').forEach(function (img) {
+        document.querySelectorAll('.grupo-video img, .galeria-fotos img').forEach(function (img) {
             img.addEventListener('click', function () {
                 lbImg.src = img.src;
                 lb.classList.add('aberto');
@@ -1302,7 +1301,7 @@
             var formato = document.getElementById('fFormato').value;
             var dataBr = data ? data.split('-').reverse().join('/') : '';
             var linhas = [
-                'Olá! Gostaria de um orçamento com Felipe e Fabrício.',
+                'Olá! Gostaria de um orçamento com Felipe e Fabricio.',
                 '',
                 'Nome: ' + nome,
                 'Tipo de evento: ' + tipo,
